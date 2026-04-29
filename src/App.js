@@ -83,7 +83,7 @@ useEffect(() => {
   };
 
   const saveEdit = () => {
-    if (editingId && editName && editAmount) {
+    if (editingId && editName.trim() && editAmount !== null && editAmount !== undefined && editAmount !== '') {
       setList(
         list.map((item) =>
           item.id === editingId
