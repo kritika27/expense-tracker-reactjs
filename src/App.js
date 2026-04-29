@@ -108,6 +108,8 @@ useEffect(() => {
 
   const getAvailableMonths = () => {
     const months = new Set();
+    // 始终包含当前月份
+    months.add(getCurrentMonth());
     list.forEach(item => {
       months.add(item.date.substring(0, 7));
     });
