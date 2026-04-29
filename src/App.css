@@ -160,6 +160,67 @@ select {
   opacity: 1;
 }
 
+.edit-btn {
+  cursor: pointer;
+  background-color: #3498db;
+  border: 0;
+  color: #fff;
+  font-size: 20px;
+  line-height: 20px;
+  padding: 2px 5px;
+  position: absolute;
+  top: 50%;
+  left: -40px;
+  transform: translate(-100%, -50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.list li:hover .edit-btn {
+  opacity: 1;
+}
+
+.edit-form {
+  background-color: #fff;
+  box-shadow: var(--box-shadow);
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  margin: 10px 0;
+  gap: 8px;
+}
+
+.edit-input {
+  flex: 1;
+  min-width: 60px;
+  padding: 8px;
+  border: 1px solid #dedede;
+  border-radius: 2px;
+  font-size: 14px;
+}
+
+.save-btn {
+  cursor: pointer;
+  background-color: #2ecc71;
+  border: 0;
+  color: #fff;
+  font-size: 16px;
+  line-height: 16px;
+  padding: 4px 8px;
+  border-radius: 2px;
+}
+
+.cancel-btn {
+  cursor: pointer;
+  background-color: #95a5a6;
+  border: 0;
+  color: #fff;
+  font-size: 16px;
+  line-height: 16px;
+  padding: 4px 8px;
+  border-radius: 2px;
+}
+
 @media (max-width: 320px) {
   .container {
     width: 300px;

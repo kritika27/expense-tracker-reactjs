@@ -16,10 +16,13 @@ const App = () => {
   const [name, setName] = useState("");
   const [amount, setAmount] = useState(0);
   const [income, setIncome] = useState(0);
-const [code, setCode] = useState();
+  const [code, setCode] = useState();
   const [list, setList] = useState(arr);
-   const [currencyOptions, setCurrencyOptions] = useState([]);
- const [fromCurrency, setFromCurrency] = useState("EUR");
+  const [currencyOptions, setCurrencyOptions] = useState([]);
+  const [fromCurrency, setFromCurrency] = useState("EUR");
+  const [editingId, setEditingId] = useState(null);
+  const [editName, setEditName] = useState("");
+  const [editAmount, setEditAmount] = useState(0);
 
 useEffect(() => {
     fetch(BASE_URL)
@@ -65,6 +68,31 @@ useEffect(() => {
 
   const deleteItem = (id) => {
     setList(list.filter((el) => el.id !== id));
+  };
+
+  const editItem = (item) => {
+    setEditingId(item.id);
+    setEditName(item.name);
+    setEditAmount(item.amount);
+  };
+
+  const cancelEdit = () => {
+    setEditingId(null);
+    setEditName("");
+    setEditAmount(0);
+  };
+
+  const saveEdit = () => {
+    if (editingId && editName.trim() && editAmount !== null && editAmount !== undefined && editAmount !== '') {
+      setList(
+        list.map((item) =>
+          item.id === editingId
+            ? { ...item, name: editName, amount: editAmount }
+            : item
+        )
+      );
+      cancelEdit();
+    }
   };
 
   return (
@@ -136,16 +164,59 @@ useEffect(() => {
         {list.map((item, id) => {
           return (
             <div key={id}>
-              <li className={item.amount>0 ? "plus": "minus"}>
-                {item.name}
-                <span>{code}{(item.amount)}</span>
-                <button
-                  onClick={() => deleteItem(item.id)}
-                  className="delete-btn"
-                >
-                  <i className="fa fa-trash"></i>
-                </button>
-              </li>
+              {editingId === item.id ? (
+                <div className="edit-form">
+                  <input
+                    type="text"
+                    value={editName}
+                    onChange={(e) => {
+                      if (e.target.value.length <= 15)
+                        setEditName(e.target.value);
+                    }}
+                    placeholder="Item name"
+                    className="edit-input"
+                  />
+                  <input
+                    type="number"
+                    value={editAmount}
+                    onChange={(e) => {
+                      if (e.target.value.length <= 10)
+                        setEditAmount(e.target.value);
+                    }}
+                    placeholder="Amount"
+                    className="edit-input"
+                  />
+                  <button
+                    onClick={saveEdit}
+                    className="save-btn"
+                  >
+                    <i className="fa fa-check"></i>
+                  </button>
+                  <button
+                    onClick={cancelEdit}
+                    className="cancel-btn"
+                  >
+                    <i className="fa fa-times"></i>
+                  </button>
+                </div>
+              ) : (
+                <li className={item.amount > 0 ? "plus" : "minus"}>
+                  {item.name}
+                  <span>{code}{(item.amount)}</span>
+                  <button
+                    onClick={() => editItem(item)}
+                    className="edit-btn"
+                  >
+                    <i className="fa fa-edit"></i>
+                  </button>
+                  <button
+                    onClick={() => deleteItem(item.id)}
+                    className="delete-btn"
+                  >
+                    <i className="fa fa-trash"></i>
+                  </button>
+                </li>
+              )}
             </div>
           );
         })}
