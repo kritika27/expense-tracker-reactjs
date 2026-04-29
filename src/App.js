@@ -46,7 +46,7 @@ useEffect(() => {
     const newItem = {
       id: uuidv4(),
       name: name,
-      amount: amount,
+      amount: Number(amount),
     };
     if (name && amount) {
       setList([...list, newItem]);
@@ -61,7 +61,7 @@ useEffect(() => {
   }, [list]);
 
   const reducer = (accumulator, item) => {
-    return (accumulator = accumulator + parseInt(item.amount));
+    return accumulator + Number(item.amount);
   };
 
   const total = list.reduce(reducer, 0).toFixed(2);
@@ -87,7 +87,7 @@ useEffect(() => {
       setList(
         list.map((item) =>
           item.id === editingId
-            ? { ...item, name: editName, amount: editAmount }
+            ? { ...item, name: editName, amount: Number(editAmount) }
             : item
         )
       );
@@ -115,7 +115,7 @@ useEffect(() => {
       <div className="inc-exp-container">
         <div>
           <h4>Income</h4>
-          <p className="money plus">{code}{income}</p>
+          <p className="money plus">{code}{Number(income).toFixed(2)}</p>
         </div>
         <div>
           <h4>Expense</h4>
@@ -130,7 +130,7 @@ useEffect(() => {
         onChange={(e) => setIncome(e.target.value)}
       />
       <br></br>
-      <h4>Total Balance:{code}{income - total}</h4>
+      <h4>Total Balance:{code}{(Number(income) - Number(total)).toFixed(2)}</h4>
       <form onSubmit={handleSubmit}>
         <div className="form-control">
           <label htmlFor="text">Item</label>
@@ -202,7 +202,7 @@ useEffect(() => {
               ) : (
                 <li className={item.amount > 0 ? "plus" : "minus"}>
                   {item.name}
-                  <span>{code}{(item.amount)}</span>
+                  <span>{code}{Number(item.amount).toFixed(2)}</span>
                   <button
                     onClick={() => editItem(item)}
                     className="edit-btn"
